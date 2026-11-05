@@ -45,8 +45,8 @@ layout {
             }
         }
         children
-        pane size=1 borderless=true  {
-          plugin location="zellij:status-bar"
-        }
+        // pane size=1 borderless=true  {
+        //   plugin location="zellij:status-bar"
+        // }
     }
 }
