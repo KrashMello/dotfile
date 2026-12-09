@@ -1,1 +1,1 @@
-(defpoll update-notify-list :interval "3s" "$XDG_CONFIG_KM/scripts/notifyHistory")
+(defpoll update-notify-list :interval "3s" "$HOME/.config/km/scripts/notifyHistory")

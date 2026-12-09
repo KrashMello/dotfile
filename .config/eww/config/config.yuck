@@ -4,16 +4,16 @@
 ;;
 
 (defpoll HOST :interval "5s" `hostname`)
-(defpoll CPU_USAGE :interval "1s" '$XDG_CONFIG_KM/scripts/sys_info --cpu')
+(defpoll CPU_USAGE :interval "1s" '$HOME/.config/km/scripts/sys_info --cpu')
 (defpoll MEM_USAGE :interval "1s" "free -m | grep Mem | awk '{print ($3/$2)*100}'")
 (defpoll volume_percent :interval "1s" "amixer sget Master | grep 'Left:' | awk -F'[][]' '{ print $2 }' | tr -d '%'")
-(defpoll mic_percent :interval "1s" "amixer sget Capture | grep 'Mono:' | awk -F'[][]' '{ print $2 }' | tr -d '%'")
+(defpoll mic_percent :interval "1s" "amixer sget Capture | grep 'Left:' | awk -F'[][]' '{ print $2 }' | tr -d '%'")
 (defpoll music_title :interval "1s" "playerctl metadata title")
 (defpoll music_artist :interval "1s" "playerctl metadata artist")
 (defpoll music_status :interval "1s" "playerctl status")
 (defpoll music_icon :interval "1s" "playerctl metadata mpris:artUrl | cut -d \":\" -f 2 | sed 's/file://g'")
 
-(defvar eww "$XDG_CONFIG_KM/scripts/eww -c $CONFIG_EWW")
+(defvar eww "$HOME/.config/km/scripts/eww -c $HOME/.config/eww")
 (defvar calendar_show false)
 
 (defwidget menu []

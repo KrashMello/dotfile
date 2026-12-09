@@ -1,14 +1,14 @@
 .menu-container{
   background-color: $bg-alt;
   opacity: 0.95;
-  padding: 5;
+  padding: 5px;
   border-radius: 16px;
 }
 .text {
   color: $fg;
 }
 .btn_flat {
-  padding: 5;
+  padding: 5px;
   font-size: 25px;
   color: $fg;
 }
@@ -58,14 +58,14 @@ calendar:indeterminate {
 color: $magenta;
 }
 .mic_icon, .volume_icon, .iconcpu, .iconmem, .iconbright, .iconbat {
-	font-size : 22;
+	font-size : 22px;
 	font-weight : normal;
 }
 
 .volume_control, .genwin{
 	background-color: $bg;
 	border-radius: 16px;
-  padding: 4;
+  padding: 4px;
 }
 
 .volume_icon{
