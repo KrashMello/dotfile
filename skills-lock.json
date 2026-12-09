@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "bash-scripting": {
+      "commit": "66eae964df7a276b746f40db7d6d73baf755fea9",
+      "computedHash": "65eb8decc0f08c2761e9219ce9c266fb771c1850e881290866b5d524fc3474c9",
+      "skillPath": "skills/bash-scripting/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "eww-expressions": {
+      "commit": "fcc290522861aa2293556b75cc31e3fc01fdb31b",
+      "computedHash": "8c692034fb534baf4f2212efad3922996107929b24d27c95c98e69fa99c67ef6",
+      "skillPath": "skills/eww-expressions/SKILL.md",
+      "source": "milojarow/eww-skills",
+      "sourceType": "github"
+    },
+    "eww-patterns": {
+      "commit": "fcc290522861aa2293556b75cc31e3fc01fdb31b",
+      "computedHash": "6533ecbeac96b40db54f5f91caff166586fc564a695b07dbb3f2b5b817a57c27",
+      "skillPath": "skills/eww-patterns/SKILL.md",
+      "source": "milojarow/eww-skills",
+      "sourceType": "github"
+    },
+    "eww-troubleshooting": {
+      "commit": "fcc290522861aa2293556b75cc31e3fc01fdb31b",
+      "computedHash": "17cd33e5684681e238c85d38f56ebd7f80b09524fb51dc971cf111ea433f55b9",
+      "skillPath": "skills/eww-troubleshooting/SKILL.md",
+      "source": "milojarow/eww-skills",
+      "sourceType": "github"
+    },
+    "eww-widgets": {
+      "commit": "fcc290522861aa2293556b75cc31e3fc01fdb31b",
+      "computedHash": "90f4a0a284196868ca0d8c23306e144fafcaabd6aea10cee1ad2c6deebe7a16e",
+      "skillPath": "skills/eww-widgets/SKILL.md",
+      "source": "milojarow/eww-skills",
+      "sourceType": "github"
+    },
+    "eww-yuck": {
+      "commit": "fcc290522861aa2293556b75cc31e3fc01fdb31b",
+      "computedHash": "36b1a94e71cf14719c53d0202f6c8e7c0401196cae8ff1a95461e9c99ac9eac7",
+      "skillPath": "skills/eww-yuck/SKILL.md",
+      "source": "milojarow/eww-skills",
+      "sourceType": "github"
+    },
+    "fedora-linux-triage": {
+      "commit": "a79765242d31b158ce279f11a88f7eb155a52aea",
+      "computedHash": "96f363d593ab9f544638927665ffc5f11dc3dc0ace5d3bf6d23439624e00f0dd",
+      "skillPath": "skills/fedora-linux-triage/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "python-design-patterns": {
+      "commit": "31c8c6b062bfdd68486c5af0792d050ea0157213",
+      "computedHash": "bb31c26764cb2bf8f19955e1610e8102509cb1569e1575a413ffb3ada23a3c16",
+      "skillPath": "plugins/python-development/skills/python-design-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "rofi-rasi-theming": {
+      "commit": "8c59ad780c09ac45cbbd7e3096107a40a3b6af05",
+      "computedHash": "75c81e7bd7874b4148e37db578fddc66f3e64c6aad1dadca3268fa3a5d504545",
+      "skillPath": "rofi-rasi-theming/SKILL.md",
+      "source": "thisfrontenddev/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
