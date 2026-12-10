@@ -28,12 +28,17 @@
 (defvar source_show false)
 
 (defwidget menu []
-    (eventbox
-      :onhoverlost "${eww} close menu"
-      (scroll :hscroll true :vscroll true
-          (box :class "menu-container" :orientation "v" :space-evenly "false"
-              (menu-content)
-          )
+    (overlay :hexpand true :vexpand true
+      (box :hexpand true :vexpand true)
+      ;; click fuera del panel cierra el menu; dentro no llega a este eventbox
+      (eventbox :onclick "${eww} close menu" :hexpand true :vexpand true
+        (box :hexpand true :vexpand true))
+      (box :class "menu-panel" :halign "end" :valign "start" :width 325 :height 608
+        (scroll :hscroll true :vscroll true
+            (box :class "menu-container" :orientation "v" :space-evenly "false"
+                (menu-content)
+            )
+        )
       )
     )
 )
@@ -250,9 +255,9 @@
     :monitor 0
     :type "toolbar"
     :geometry (geometry :x "0%"
-                        :y "27px"
-                        :width "325px"
-                        :height "608px"
-                        :anchor "top right")
+                        :y "0%"
+                        :width "100%"
+                        :height "100%"
+                        :anchor "top left")
 
     (menu))
