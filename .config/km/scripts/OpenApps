@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# eww invoca este script sin el env de la sesión: respeta el que ya venga.
+: "${CONFIG_KITTY:=$HOME/.config/kitty}"
+
 screen=$(qtile cmd-obj -o screen -f info | jq .index)
 
 case "$1" in
@@ -39,6 +42,9 @@ case "$1" in
 #   ;;
 --floating)
   kitty --config "$CONFIG_KITTY"/kitty-float.conf --class FloatTerm,kitty -o initial_window_width=800 -o initial_window_height=400 -o remember_window_size=no
+  ;;
+--nmtui)
+  kitty --config "$CONFIG_KITTY"/kitty-float.conf --class FloatTerm,kitty -o initial_window_width=800 -o initial_window_height=400 -o remember_window_size=no -e nmtui
   ;;
 --audio)
   kitty --config "$CONFIG_KITTY"/kitty-float.conf --class FloatTerm,kitty -o initial_window_width=800 -o initial_window_height=400 -o remember_window_size=no -e wiremix

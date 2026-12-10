@@ -12,6 +12,11 @@
 (defpoll music_artist :interval "1s" "playerctl metadata artist")
 (defpoll music_status :interval "1s" "playerctl status")
 (defpoll music_icon :interval "1s" "playerctl metadata mpris:artUrl | cut -d \":\" -f 2 | sed 's/file://g'")
+(defpoll WIFI_ENABLED :interval "10s" :initial "disabled" "nmcli -t -f WIFI radio")
+(defpoll NET_STATUS :interval "5s" :initial "Sin conexión" "nmcli -t -f TYPE,STATE,CONNECTION device | grep -v '^loopback:' | grep ':connected' | awk -F: '$1==\"wifi\"{w=$3} $1!=\"wifi\" && $3!=\"\"{e=$3} END{print (w!=\"\" ? w : (e!=\"\" ? e : \"Sin conexión\"))}'")
+(defpoll NET_IP :interval "5s" :initial "--" "ip -4 -o addr show scope global | awk '{print $4}' | cut -d/ -f1 | head -1 | grep . || echo '--'")
+(defpoll NET_SIGNAL :interval "10s" :initial "--" "nmcli -t -f ACTIVE,SIGNAL device wifi list --rescan no 2>/dev/null | grep '^yes:' | cut -d: -f2 | grep . || echo '--'")
+(defpoll POWER_PROFILE :interval "10s" :initial "balanced" "powerprofilesctl get 2>/dev/null || echo balanced")
 
 (defvar eww "$HOME/.config/km/scripts/eww -c $HOME/.config/eww")
 (defvar calendar_show false)
@@ -30,6 +35,8 @@
 (defwidget menu-content []
   (box :orientation "v"  :spacing 10 :space-evenly "false"
      (system)
+     (network)
+     (performance)
      (box :spacing "10"
           :space-evenly "true" 
           :orientation "v"
@@ -105,6 +112,54 @@
 		)
   )
 )
+(defwidget network []
+	(box :class "genwin" :orientation "v" :spacing 10 :space-evenly "false" :vexpand "false" :hexpand "false"
+		(box :orientation "h" :spacing 20 :space-evenly "false"
+			(label :class "iconnet" :text "󰛳 ")
+			(label :class "text" :xalign 0 :hexpand true :text NET_STATUS :tooltip "IP: ${NET_IP}  |  Señal: ${NET_SIGNAL}%")
+		)
+		(box :orientation "h" :spacing 10 :space-evenly "false"
+			(button
+				:class "${WIFI_ENABLED == 'enabled' ? 'btn_flat btn_flat_on' : 'btn_flat'}"
+				:tooltip "${WIFI_ENABLED == 'enabled' ? 'Desactivar WiFi' : 'Activar WiFi'}"
+				:onclick "nmcli radio wifi $(nmcli -t -f WIFI radio | grep -q enabled && echo off || echo on) && ${eww} update WIFI_ENABLED=$(nmcli -t -f WIFI radio)"
+				"${WIFI_ENABLED == 'enabled' ? '󰖩' : '󰖪'}")
+			(button
+				:class "btn_flat"
+				:tooltip "Configurar red (nmtui)"
+				:onclick "$HOME/.config/km/scripts/OpenApps --nmtui"
+				"󰌘")
+			(label :class "text" :xalign 1 :hexpand true :text "${NET_IP}")
+		)
+	)
+)
+
+(defwidget performance []
+	(box :class "genwin" :orientation "v" :spacing 10 :space-evenly "false" :vexpand "false" :hexpand "false"
+		(box :orientation "h" :spacing 20 :space-evenly "false"
+			(label :class "iconprof" :text "󰓅 ")
+			(label :class "text" :xalign 0 :hexpand true :text "Perfil: ${POWER_PROFILE}")
+		)
+		(box :orientation "h" :spacing 10 :space-evenly "true"
+			(button
+				:class "${POWER_PROFILE == 'performance' ? 'prof_btn prof_on' : 'prof_btn'}"
+				:tooltip "Máximo rendimiento"
+				:onclick "powerprofilesctl set performance && ${eww} update POWER_PROFILE=performance"
+				"󱐋")
+			(button
+				:class "${POWER_PROFILE == 'balanced' ? 'prof_btn prof_on' : 'prof_btn'}"
+				:tooltip "Equilibrado"
+				:onclick "powerprofilesctl set balanced && ${eww} update POWER_PROFILE=balanced"
+				"󰊚")
+			(button
+				:class "${POWER_PROFILE == 'power-saver' ? 'prof_btn prof_on' : 'prof_btn'}"
+				:tooltip "Ahorro de energía"
+				:onclick "powerprofilesctl set power-saver && ${eww} update POWER_PROFILE=power-saver"
+				"󰌪")
+		)
+	)
+)
+
 (defwidget music []
   (box :orientation "v" :spacing 10 :space-evenly "false" :class "genwin" :vexpand "false" :hexpand "false"
     (image :path "${music_icon}" :image-width "100" :image-height "100")
