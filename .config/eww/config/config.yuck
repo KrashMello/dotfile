@@ -6,8 +6,12 @@
 (defpoll HOST :interval "5s" `hostname`)
 (defpoll CPU_USAGE :interval "1s" '$HOME/.config/km/scripts/sys_info --cpu')
 (defpoll MEM_USAGE :interval "1s" "free -m | grep Mem | awk '{print ($3/$2)*100}'")
-(defpoll volume_percent :interval "1s" "amixer sget Master | grep 'Left:' | awk -F'[][]' '{ print $2 }' | tr -d '%'")
-(defpoll mic_percent :interval "1s" "amixer sget Capture | grep 'Left:' | awk -F'[][]' '{ print $2 }' | tr -d '%'")
+(defpoll volume_percent :interval "1s" "pactl get-sink-volume @DEFAULT_SINK@ | head -n1 | awk '{print $5}' | tr -d '%'")
+(defpoll mic_percent :interval "1s" "pactl get-source-volume @DEFAULT_SOURCE@ | head -n1 | awk '{print $5}' | tr -d '%'")
+(defpoll sink_devices :interval "2s" "$HOME/.config/km/scripts/audioDevices sink")
+(defpoll source_devices :interval "2s" "$HOME/.config/km/scripts/audioDevices source")
+(defpoll volume_muted :interval "1s" "pactl get-sink-mute @DEFAULT_SINK@ | awk '{print $2}'")
+(defpoll mic_muted :interval "1s" "pactl get-source-mute @DEFAULT_SOURCE@ | awk '{print $2}'")
 (defpoll music_title :interval "1s" "playerctl metadata title")
 (defpoll music_artist :interval "1s" "playerctl metadata artist")
 (defpoll music_status :interval "1s" "playerctl status")
@@ -20,6 +24,8 @@
 
 (defvar eww "$HOME/.config/km/scripts/eww -c $HOME/.config/eww")
 (defvar calendar_show false)
+(defvar sink_show false)
+(defvar source_show false)
 
 (defwidget menu []
     (eventbox
@@ -38,7 +44,7 @@
      (network)
      (performance)
      (box :spacing "10"
-          :space-evenly "true" 
+          :space-evenly "false" 
           :orientation "v"
           :class "volume_control"
           :vexpand "false"
@@ -116,7 +122,7 @@
 	(box :class "genwin" :orientation "v" :spacing 10 :space-evenly "false" :vexpand "false" :hexpand "false"
 		(box :orientation "h" :spacing 20 :space-evenly "false"
 			(label :class "iconnet" :text "󰛳 ")
-			(label :class "text" :xalign 0 :hexpand true :text NET_STATUS :tooltip "IP: ${NET_IP}  |  Señal: ${NET_SIGNAL}%")
+			(label :class "text" :xalign 0 :hexpand true :truncate "true" :text NET_STATUS :tooltip "IP: ${NET_IP}  |  Señal: ${NET_SIGNAL}%")
 		)
 		(box :orientation "h" :spacing 10 :space-evenly "false"
 			(button
@@ -183,28 +189,60 @@
 )
 
 (defwidget volume []
-  (box  :space-evenly "false" :orientation "h" :spacing "3"
-    (label  :class "volume_icon" :text " ")	
-    (scale  :class "volbar"
+  (box :space-evenly "false" :orientation "v" :spacing 6
+    (box :space-evenly "false" :orientation "h" :spacing 6
+      (eventbox
+        :onclick "pactl set-sink-mute @DEFAULT_SINK@ toggle"
+        :tooltip "${volume_muted == 'yes' ? 'Activar sonido' : 'Silenciar sonido'}"
+        (label  :class "${volume_muted == 'yes' ? 'volume_icon icon_muted' : 'volume_icon'}" :text " ")	
+      )
+      (scale  :class "volbar"
           :value volume_percent
           :orientation "h"
           :tooltip "${volume_percent}%"
           :max 100
           :min 0
-          :onchange "amixer sset Master {}%")
+          :onchange "pactl set-sink-volume @DEFAULT_SINK@ {}%")
+      (button
+        :class "${sink_show ? 'btn_flat btn_flat_on' : 'btn_flat'}"
+        :tooltip "${sink_show ? 'Ocultar dispositivos de salida' : 'Dispositivos de salida'}"
+        :onclick "${eww} update sink_show=${sink_show ? 'false' : 'true'}"
+        "󰒕")
+    )
+    (revealer :transition "slideright"
+        :reveal sink_show
+        :duration "200ms"
+        :visible sink_show
+        (literal :content sink_devices))
   )
 )
 
 (defwidget mic []
-  (box  :space-evenly "false" :orientation "h" :spacing "3"
-    (label :class "mic_icon" :text " ")	
-    (scale :class "micbar"
+  (box :space-evenly "false" :orientation "v" :spacing 6
+    (box :space-evenly "false" :orientation "h" :spacing 6
+      (eventbox
+        :onclick "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
+        :tooltip "${mic_muted == 'yes' ? 'Activar micrófono' : 'Silenciar micrófono'}"
+        (label :class "${mic_muted == 'yes' ? 'mic_icon icon_muted' : 'mic_icon'}" :text " ")	
+      )
+      (scale :class "micbar"
           :value mic_percent
           :orientation "h"
           :tooltip "${mic_percent}%"
           :max 100
           :min 0
-          :onchange "amixer sset Capture {}%")
+          :onchange "pactl set-source-volume @DEFAULT_SOURCE@ {}%")
+      (button
+        :class "${source_show ? 'btn_flat btn_flat_on' : 'btn_flat'}"
+        :tooltip "${source_show ? 'Ocultar dispositivos de entrada' : 'Dispositivos de entrada'}"
+        :onclick "${eww} update source_show=${source_show ? 'false' : 'true'}"
+        "󰒕")
+    )
+    (revealer :transition "slideright"
+        :reveal source_show
+        :duration "200ms"
+        :visible source_show
+        (literal :content source_devices))
   )
 )
 

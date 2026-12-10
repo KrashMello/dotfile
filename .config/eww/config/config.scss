@@ -2,7 +2,7 @@
   background-color: $bg-alt;
   opacity: 0.95;
   padding: 5px;
-  border-radius: 16px;
+  border-radius: 21px;
 }
 .text {
   color: $fg;
@@ -11,9 +11,23 @@
   padding: 5px;
   font-size: 25px;
   color: $fg;
+  border-radius: 14px;
 }
 .btn_flat_on {
   color: $cyan;
+}
+.dev_btn {
+  font-size: 13px;
+  padding: 5px 10px;
+  margin: 0 4px;
+  border-radius: 12px;
+  color: $fg;
+}
+.dev_btn_on {
+  background-color: $magenta;
+  color: $bg;
+  font-weight: bold;
+  box-shadow: inset 4px 0 0 0 $cyan;
 }
 .prof_btn {
   padding: 5px;
@@ -80,6 +94,7 @@ color: $magenta;
 	background-color: $bg;
 	border-radius: 16px;
   padding: 4px;
+  margin-right: 10px;
 }
 
 .volume_icon{
@@ -88,6 +103,10 @@ color: $magenta;
 
 .mic_icon {
     color: $blue;
+}
+.icon_muted {
+    color: $red;
+    opacity: 0.8;
 }
 .iconnet {
 	color : $cyan;
