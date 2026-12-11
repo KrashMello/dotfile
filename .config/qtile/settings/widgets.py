@@ -77,6 +77,18 @@ def spawn_menu():
     )
 
 
+def spawn_notify():
+    qtile.spawn(
+        f"{path.join(path.expanduser('~'), '.config', 'km', 'scripts')}/eww -c {path.join(path.expanduser('~'), '.config', 'eww')} open --toggle notify"
+    )
+
+
+def spawn_calendar():
+    qtile.spawn(
+        f"{path.join(path.expanduser('~'), '.config', 'km', 'scripts')}/eww -c {path.join(path.expanduser('~'), '.config', 'eww')} open --toggle calendarw"
+    )
+
+
 def workspaces():
     return [
         widget.GroupBox(
@@ -146,7 +158,9 @@ primary_widgets = [
     widget.Clock(
         **base(),
         format=" %d/%m/%Y  %I:%M %p ",
+        mouse_callbacks={"Button1": spawn_calendar},
     ),
+    widget.TextBox(" ", **base(), mouse_callbacks={"Button1": spawn_notify}),
     widget.TextBox(" ", **base(), mouse_callbacks={"Button1": spawn_menu}),
 ]
 

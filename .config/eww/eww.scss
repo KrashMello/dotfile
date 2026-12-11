@@ -1,7 +1,13 @@
+$font-size: 1rem;
+$border-size-inner: 0.7rem;
+$padding-container: 0.5rem;
+$border-size-outer: calc($border-size-inner + $padding-container);
+
 * {
   all: unset;
   font-family: "GohuFont 11 Nerd Font";
-  font-size: 16px;
+  font-size: $font-size;
+  font-weight: Bold;
 }
 
 tooltip {
@@ -11,8 +17,8 @@ tooltip {
   font-weight: Bold;
   font-size: 1rem;
 }
-
 @import "colors.scss";
 @import "cheatsheet/cheatsheet.scss";
 @import "notify/notify.scss";
 @import "config/config.scss";
+@import "calendar/calendar.scss"

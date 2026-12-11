@@ -4,19 +4,19 @@
 set -euo pipefail
 
 case "$1" in
-  sink)
-    default="$(pactl get-default-sink)"
-    items="$(pactl -f json list sinks)"
-    ;;
-  source)
-    default="$(pactl get-default-source)"
-    # monitors are sinks, not real inputs
-    items="$(pactl -f json list sources | jq 'map(select(.name | endswith(".monitor") | not))')"
-    ;;
-  *)
-    echo "usage: audioDevices sink|source" >&2
-    exit 1
-    ;;
+sink)
+  default="$(pactl get-default-sink)"
+  items="$(pactl -f json list sinks)"
+  ;;
+source)
+  default="$(pactl get-default-source)"
+  # monitors are sinks, not real inputs
+  items="$(pactl -f json list sources | jq 'map(select(.name | endswith(".monitor") | not))')"
+  ;;
+*)
+  echo "usage: audioDevices sink|source" >&2
+  exit 1
+  ;;
 esac
 
 options=""
@@ -26,9 +26,9 @@ while IFS=$'\t' read -r name desc; do
   [ "$name" = "$default" ] && class="dev_btn dev_btn_on"
   desc="${desc//\"/\\\"}"
   # corta nombres largos para que la card no se ensanche
-  if [ ${#desc} -gt 25 ]; then desc="${desc:0:24}…"; fi
+  if [ ${#desc} -gt 25 ]; then desc="${desc:0:35}…"; fi
   # truncate: el label hace ellipsis y su min-width deja de ensanchar la card
-  options="$options (button :class \"$class\" :tooltip \"$name\" :onclick \"pactl set-default-$1 $name\" (label :truncate true :text \"$desc\"))"
+  options="$options (button :class \"$class\" :tooltip \"$name\" :onclick \"pactl set-default-$1 $name\" (label :xalign 0.03 :class \"notify-content\" :wrap true :wrap-mode \"char\" :text \"$desc\"))"
 done < <(printf '%s' "$items" | jq -r '.[] | [.name, .description] | @tsv')
 
 printf '(box :orientation "v" :space-evenly false :spacing 4 %s)' "$options"

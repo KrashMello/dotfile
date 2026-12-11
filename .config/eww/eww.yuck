@@ -2,3 +2,4 @@
 (include "notify/notify.yuck")
 (include "config/config.yuck")
 (include "notify/variables.yuck")
+(include "calendar/calendar.yuck")

@@ -4,15 +4,15 @@
 .menu-container{
   background-color: $bg-alt;
   opacity: 0.95;
-  padding: 5px;
-  border-radius: 21px;
+  padding: $padding-container;
+  border-radius: $border-size-outer;
 }
 .text {
   color: $fg;
 }
 .btn_flat {
   padding: 5px;
-  font-size: 25px;
+  font-size: $font-size;
   color: $fg;
   border-radius: 14px;
 }
@@ -20,8 +20,8 @@
   color: $cyan;
 }
 .dev_btn {
-  font-size: 13px;
-  padding: 5px 10px;
+  font-size: $font-size;
+  padding: 0.2rem 10px;
   margin: 0 4px;
   border-radius: 12px;
   color: $fg;
@@ -34,7 +34,7 @@
 }
 .prof_btn {
   padding: 5px;
-  font-size: 18px;
+  font-size: $font-size;
   color: $fg;
   background-color: $bg-alt;
   border-radius: 16px;
@@ -45,7 +45,7 @@
 }
 .cal {
   background-color: $bg;
-  font-size: 18px;
+  font-size: $font-size;
   font-weight: normal;
   border-radius: 16px;
 
@@ -89,14 +89,14 @@ calendar:indeterminate {
 color: $magenta;
 }
 .mic_icon, .volume_icon, .iconcpu, .iconmem, .iconbright, .iconbat {
-	font-size : 22px;
+	font-size : $font-size;
 	font-weight : normal;
 }
 
 .volume_control, .genwin{
 	background-color: $bg;
-	border-radius: 16px;
-  padding: 4px;
+	border-radius: $border-size-inner;
+  padding: $padding-container;
   margin-right: 10px;
 }
 
@@ -159,6 +159,7 @@ color: $magenta;
   border-radius: 10px;
 }
 .micbar trough highlight {
+
   background-image: linear-gradient(to right, $blue 30%, $blue 50%, $blue 100% *50);
   border-radius: 10px;
 }

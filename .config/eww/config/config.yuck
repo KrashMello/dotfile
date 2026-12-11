@@ -33,9 +33,9 @@
       ;; click fuera del panel cierra el menu
       (eventbox :onclick "${eww} close menu" :hexpand true :vexpand true
         (box :hexpand true :vexpand true))
-      (box :class "menu-panel" :valign "start" :width 325 :height 608
-        (scroll :hscroll true :vscroll true
-            (box :class "menu-container" :orientation "v" :space-evenly "false"
+      (box  :valign "start" :width 335 :height 608
+        (scroll :hscroll false :vscroll true
+            (box :orientation "v" :space-evenly "false"
                 (menu-content)
             )
         )
@@ -56,45 +56,78 @@
           :vexpand "false"
           :hexpand "false"
         (volume)
-        (mic)
      )
-     (box
-        :orientation "v"
-        :vexpand "false"
-        :hexpand "false"
-        :space-evenly "false"
-        :class "genwin"
-        :spacing 10
-        (box :orientation "h" :halign "center" :spacing 10 :space-evenly "false"
-          (button :height 2 :class 'btn_flat' :onclick "${eww} update calendar_show=false" "  ")
-          (button :height 2 :class 'btn_flat' :onclick "${eww} update calendar_show=true" "  ")
-        )
-        (box 
-          :orientation "h"
-          :space-evenly "false"
-          :class "genwin"
+    (box :spacing "10"
+          :space-evenly "false" 
+          :orientation "v"
+          :class "volume_control"
           :vexpand "false"
           :hexpand "false"
-          (revealer :transition "slideright"
-              :reveal calendar_show
-              :duration "200ms"
-              :visible calendar_show
-                (box :orientation "v" :space-evenly "false" :width 300 :spacing 0
-              (cal)
-              )
-          )
-          (revealer :transition "sliderleft"
-              :reveal {!calendar_show ? true : false}
-              :visible {!calendar_show ? true : false}
-              :duration "200ms"
-              (scroll :hscroll false :vscroll true :height 205
-                (box :orientation "v" :space-evenly "false" :width 300 :spacing 0
-                  (literal :content update-notify-list)
-                  )
-                )
-          )
-        )
+        (mic)
      )
+;;    (box
+;;     :orientation "v"
+;;     :vexpand false
+;;     :hexpand false
+;;     :space-evenly false
+;;     :class "genwin"
+;;     :spacing 10
+;;
+;;     ;; Botones para alternar entre Notificaciones (false) y Calendario (true)
+;;     (box
+;;       :orientation "h"
+;;       :halign "center"
+;;       :spacing 10
+;;       :space-evenly false
+;;       (button
+;;         :class "btn_flat"
+;;         :onclick "eww update calendar_show=false"
+;;         "")
+;;       (button
+;;         :class "btn_flat"
+;;         :onclick "eww update calendar_show=true"
+;;         ""))
+;;
+;;     ;; Contenedor de vistas alternables
+;;     (box
+;;       :orientation "h"
+;;       :space-evenly false
+;;       :class "genwin"
+;;       :vexpand false
+;;       :hexpand false
+;;
+;;       (revealer
+;;         :transition "slideleft"
+;;         :reveal calendar_show
+;;         :duration "200ms"
+;;         (box
+;;           :orientation "v"
+;;           :space-evenly false
+;;           :width 300
+;;           :spacing 0
+;;           (cal)
+;;         )
+;;       )
+;;
+;;       (revealer
+;;         :transition "slideright"
+;;         :reveal {!calendar_show}
+;;         :duration "200ms"
+;;         (scroll
+;;           :hscroll false
+;;           :vscroll true
+;;           :height 205
+;;           (box
+;;             :orientation "v"
+;;             :space-evenly false
+;;             :width 300
+;;             :spacing 0
+;;             (literal :content update-notify-list)
+;;           )
+;;         )
+;;       )
+;;     )
+;;   )
      (music)
   )
 )
@@ -195,7 +228,7 @@
 
 (defwidget volume []
   (box :space-evenly "false" :orientation "v" :spacing 6
-    (box :space-evenly "false" :orientation "h" :spacing 6
+    (box :space-evenly "false" :orientation "h" :spacing 6 :halign "center"
       (eventbox
         :onclick "pactl set-sink-mute @DEFAULT_SINK@ toggle"
         :tooltip "${volume_muted == 'yes' ? 'Activar sonido' : 'Silenciar sonido'}"
@@ -212,19 +245,18 @@
         :class "${sink_show ? 'btn_flat btn_flat_on' : 'btn_flat'}"
         :tooltip "${sink_show ? 'Ocultar dispositivos de salida' : 'Dispositivos de salida'}"
         :onclick "${eww} update sink_show=${sink_show ? 'false' : 'true'}"
-        "󰒕")
+        "${sink_show ? '󰁊 ': '󰁙 ' }")
     )
-    (revealer :transition "slideright"
+    (revealer :transition "slidedown"
         :reveal sink_show
         :duration "200ms"
-        :visible sink_show
         (literal :content sink_devices))
   )
 )
 
 (defwidget mic []
   (box :space-evenly "false" :orientation "v" :spacing 6
-    (box :space-evenly "false" :orientation "h" :spacing 6
+    (box :space-evenly "false" :orientation "h" :spacing 6 :halign "center"
       (eventbox
         :onclick "pactl set-source-mute @DEFAULT_SOURCE@ toggle"
         :tooltip "${mic_muted == 'yes' ? 'Activar micrófono' : 'Silenciar micrófono'}"
@@ -241,12 +273,11 @@
         :class "${source_show ? 'btn_flat btn_flat_on' : 'btn_flat'}"
         :tooltip "${source_show ? 'Ocultar dispositivos de entrada' : 'Dispositivos de entrada'}"
         :onclick "${eww} update source_show=${source_show ? 'false' : 'true'}"
-        "󰒕")
+        "${sink_show ? '󰁊 ': '󰁙 ' }")
     )
-    (revealer :transition "slideright"
+    (revealer :transition "slidedown"
         :reveal source_show
         :duration "200ms"
-        :visible source_show
         (literal :content source_devices))
   )
 )
@@ -255,9 +286,9 @@
     :monitor 0
     :type "toolbar"
     :geometry (geometry :x "0%"
-                        :y "0%"
+                        :y "3%"
                         :width "100%"
-                        :height "100%"
+                        :height "97%"
                         :anchor "top left")
 
     (menu))

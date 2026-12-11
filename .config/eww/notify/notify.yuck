@@ -3,14 +3,22 @@
 ;; Show all notifications.
 ;;
 
+
 (defwidget notify []
-    (scroll :hscroll true :vscroll true
-        (box :class "notify" :orientation "v" :space-evenly "false"
-            (notify-title)
-            (notify-content)
-        )
+  (box :hexpand true :vexpand true :orientation "h" :space-evenly false
+    (eventbox :onclick "${eww} close notify" :hexpand true :vexpand true
+      (box :hexpand true :vexpand true)
     )
+    (box :class "menu-container" :valign "start" :haling "start" :width 335 :height 608
+      (scroll :hscroll true :vscroll true
+        (box :orientation "v" :space-evenly "false"
+          (notify-content)
+        )
+      )
+    )
+  )
 )
+
 (defwidget notify-title []
   (box  :class ""
           :orientation "v"
@@ -34,11 +42,11 @@
 
 (defwindow notify
     :monitor 0
+    :type "toolbar"
     :geometry (geometry :x "0%"
-                        :y "0%"
-                        :width "46%"
-                        :height "50%"
-                        :anchor "center")
+                        :y "3%"
+                        :width "100%"
+                        :height "97%"
+                        :anchor "top left")
 
-    :wm-ignore false
     (notify))
