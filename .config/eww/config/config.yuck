@@ -28,12 +28,12 @@
 (defvar source_show false)
 
 (defwidget menu []
-    (overlay :hexpand true :vexpand true
-      (box :hexpand true :vexpand true)
-      ;; click fuera del panel cierra el menu; dentro no llega a este eventbox
+    ;; sin overlay: eww 0.6.0 pone pass-through en los hijos del overlay y los clicks no llegan al panel
+    (box :hexpand true :vexpand true :orientation "h" :space-evenly false
+      ;; click fuera del panel cierra el menu
       (eventbox :onclick "${eww} close menu" :hexpand true :vexpand true
         (box :hexpand true :vexpand true))
-      (box :class "menu-panel" :halign "end" :valign "start" :width 325 :height 608
+      (box :class "menu-panel" :valign "start" :width 325 :height 608
         (scroll :hscroll true :vscroll true
             (box :class "menu-container" :orientation "v" :space-evenly "false"
                 (menu-content)
@@ -42,6 +42,7 @@
       )
     )
 )
+
 
 (defwidget menu-content []
   (box :orientation "v"  :spacing 10 :space-evenly "false"
@@ -78,7 +79,6 @@
               :reveal calendar_show
               :duration "200ms"
               :visible calendar_show
-
                 (box :orientation "v" :space-evenly "false" :width 300 :spacing 0
               (cal)
               )
