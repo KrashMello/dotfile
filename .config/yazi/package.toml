@@ -19,11 +19,6 @@ rev = "c2c16c8"
 hash = "9c7987da2d2a2120dac33abb64132004"
 
 [[plugin.deps]]
-use = "AnirudhG07/rich-preview"
-rev = "7d616ad"
-hash = "d64feec9761392cbc250d199ab4b8a3a"
-
-[[plugin.deps]]
 use = "yazi-rs/plugins:mount"
 rev = "c2c16c8"
 hash = "e3260d0b1feded8c8e3ae3afa1169e30"
@@ -32,6 +27,11 @@ hash = "e3260d0b1feded8c8e3ae3afa1169e30"
 use = "WhoSowSee/mdv-previewer"
 rev = "04aa2bd"
 hash = "64de0b69e2b4829bd7ad4c500a3f7a61"
+
+[[plugin.deps]]
+use = "AnirudhG07/rich-preview"
+rev = "02597c4"
+hash = "33982a6e2d6df07619a2a0fc163a0950"
 
 [flavor]
 deps = []

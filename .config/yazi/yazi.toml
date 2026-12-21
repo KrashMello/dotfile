@@ -6,8 +6,7 @@ extract = [
 
 [plugin]
 prepend_previewers = [
-  {url = "*.{md,markdown,txt}", run = "mdv-previewer"},
-  # { url = "*.{md,markdown,rst,ipynb,json,csv}", run = "rich-preview" },
+  { url = "*.{md,markdown,rst,ipynb,json,csv}", run = "rich-preview" },
   { mime = "application/*zip",            run = "ouch" },
 	{ mime = "application/x-tar",           run = "ouch" },
 	{ mime = "application/x-bzip2",         run = "ouch" },
@@ -18,7 +17,6 @@ prepend_previewers = [
 
 ]
 prepend_preloaders = [
-  {url = "*.{md,markdown,txt}", run = "mdv-previewer"},
 ]
 
 [mgr]
