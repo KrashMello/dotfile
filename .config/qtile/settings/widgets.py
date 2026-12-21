@@ -208,7 +208,7 @@ secondary_widgets = [
 
 
 widget_defaults = {
-    "font": "GohuFont 11 Nerd Font bold",
+    "font": "ProFont Nerd Font bold",
     "fontsize": 14,
     "padding": 1,
 }
