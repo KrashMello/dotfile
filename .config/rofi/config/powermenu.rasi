@@ -7,7 +7,7 @@ configuration {
     location:                       0;
 }
 
-@import "font.rasi"
+// @import "font.rasi"
 @import "themes/default.rasi"
 
 /* Line Responsible For Button Layouts */
@@ -32,7 +32,7 @@ listview {
 
 mainbox {
     text-color:                     @FG;
-    border:                  	    0 0 2px 0;
+    border:                  	    1px 1px;
     border-color:                   @BDR;
     border-radius:                  15px;
     background-color:               @BG;

@@ -16,7 +16,7 @@
 
 mainbox {
     text-color:                     @FG;
-    border:                  	    0 0 2px 0;
+    border:                  	    1px 1px;
     border-color:                   @BDR;
     border-radius:                  15px;
     background-color:               @BG;

@@ -4,15 +4,17 @@
 /* BUTTON = TRUE */
 
 #window {
-    background-color: @BG;
-    width: calc(100% - 200px) 25%;
-    height: 7em;
+    background-color: transparent;
+  // padding: @screen-padding;
+    width: calc(100% - 200px) 30%;
+    height: 5em;
+  // location: center;
     children: ["mainbox"];
 }
 
 mainbox {
     text-color:                     @FG;
-    border:                  	    0 0 2px 0;
+    border:                  	    1px 1px;
     border-color:                   @BDR;
     border-radius:                  15px;
     background-color:               @BG;
