@@ -5,7 +5,7 @@ $border-size-outer: calc($border-size-inner + $padding-container);
 
 * {
   all: unset;
-  font-family: "GohuFont 11 Nerd Font";
+  font-family: "ProFont Nerd Font";
   font-size: $font-size;
   font-weight: Bold;
 }
@@ -21,4 +21,4 @@ tooltip {
 @import "cheatsheet/cheatsheet.scss";
 @import "notify/notify.scss";
 @import "config/config.scss";
-@import "calendar/calendar.scss"
+@import "calendar/calendar.scss";
