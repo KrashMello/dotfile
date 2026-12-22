@@ -4,4 +4,5 @@ catppuccin-latte
 poimandres
 batman
 rose-pine-dawn
+sakura
 cyberpunk

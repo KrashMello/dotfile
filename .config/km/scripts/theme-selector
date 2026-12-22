@@ -49,6 +49,10 @@ if [ "$chosse" != "" ]; then
     COLOR="#d7827e"
     gsettings set org.gnome.desktop.interface color-scheme 'prefer-light'
     ;;
+  "sakura")
+    wallpaper="$images/$themes/wallhaven-y8v9dk_1920x1080.png"
+    COLOR="#f5b8cb"
+    ;;
   esac
   if [ ! -f "$XDG_CONFIG_KM"/.wallpaper ]; then
     touch "$XDG_CONFIG_KM"/.wallpaper

@@ -1,0 +1,14 @@
+* {
+    BG:    #4a1226;    /* fondo principal -> burdeos oscuro (cielo) */
+    BGA:   #5c1a33;    /* fondo alterno -> burdeos medio */
+    FG:    #ffe4ee;    /* primer plano, texto principal -> rosa muy claro (niebla) */
+    FGA:   #f5b8cb;    /* primer plano alterno, acentos -> rosa sakura */
+    BDR:   #d4678f;    /* borde -> rosa medio (cerezos) */
+    SEL:   #4a1226;    /* foreground select -> burdeos oscuro sobre seleccion */
+    BGB:   #d4678f;    /* fondo seleccionado -> rosa medio */
+    SELTE: #f5b8cb80;  /* background selection -> rosa sakura translucido */
+    UGT:   #ff5f85;    /* texto destacado -> rosa saturado (pétalos) */
+    IMG:   #5c1a33;    /* fondo imagen -> burdeos medio */
+    OFF:   #8a5a70;    /* texto o elemento inactivo -> rosa apagado (troncos) */
+    ON:    #f5b8cb9F;  /* activo -> rosa sakura */
+}

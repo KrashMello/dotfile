@@ -1,0 +1,38 @@
+{
+  "text": [
+    "#4a1226",
+    "#4a1226"
+  ],
+  "focus": [
+    "#f5b8cb",
+    "#f5b8cb"
+  ],
+  "active": [
+    "#d4678f",
+    "#d4678f"
+  ],
+  "inactive": [
+    "#8a5a70",
+    "#8a5a70"
+  ],
+  "urgent": [
+    "#ff5f85",
+    "#ff5f85"
+  ],
+  "icon": [
+    "#f5b8cb",
+    "#f5b8cb"
+  ],
+  "background": [
+    "#4a122600",
+    "#4a122600"
+  ],
+  "background_menu": [
+    "#5c1a33",
+    "#5c1a33"
+  ],
+  "extra": [
+    "#e79ab5",
+    "#e79ab5"
+  ]
+}

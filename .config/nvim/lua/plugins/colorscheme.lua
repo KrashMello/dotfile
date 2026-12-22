@@ -46,6 +46,9 @@ local function watch_theme_change()
         elseif theme == "rose-pine-dawn" then
           vim.api.nvim_set_option_value("background", "light", {})
           vim.cmd([[colorscheme rose-pine-dawn]])
+        elseif theme == "sakura" then
+          vim.api.nvim_set_option_value("background", "dark", {})
+          vim.cmd([[colorscheme sakura]])
         else
           vim.cmd([[colorscheme nord]])
         end
