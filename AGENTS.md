@@ -17,7 +17,7 @@ Dotfile collection for a Linux **Wayland** desktop (Qtile WM + Zsh + app configs
 | `.config/qtile/config_glass.py` | Unused alternate config — nothing references it |
 | `.config/systemd/user/` | User units (`qtile-session.service`, `hotkey.service`) the session starts |
 | `.config/km/scripts/` | Executable helper scripts (theme-selector, powermenu, swhkd/swhks, …) |
-| `config.json` (repo root) | **Package lists** for INSTALL.sh (`dnf_requirements` + `brew_requirements`) — not a theme file; easy to confuse with `.config/qtile/config.json` |
+| `install_config.json` (repo root) | **Package lists** for INSTALL.sh (`dnf_requirements` + `brew_requirements` + install booleans) — not a theme file; easy to confuse with `.config/qtile/config.json` |
 | `.zshrc` | Zsh config with aliases, prompt, completions |
 | `INSTALL.sh` | Fedora/dnf installer — see caveat below |
 
@@ -42,7 +42,7 @@ Dotfile collection for a Linux **Wayland** desktop (Qtile WM + Zsh + app configs
 
 ## Installation
 
-`./INSTALL.sh` — reads package lists from root `config.json`, installs jq if missing, enables COPRs (lazygit, qtile), installs via dnf + homebrew. **Caveat:** as currently written, the call to `install_with_dnf` and all config copy/symlink logic are commented out — the script only bootstraps jq and defines functions. It also has a `prinf` typo in `install_with_dnf`. Do not assume it deploys anything; check the script before documenting or extending it.
+`./INSTALL.sh` — reads package lists and install booleans from root `install_config.json`, installs jq if missing, enables COPRs (lazygit, qtile), installs via dnf + homebrew. **Note:** the script now runs a TUI (`edit_config`) to review/install booleans from `install_config.json` before installing; `prinf` typo fixed to `printf`. Review `install_config.json` before running.
 
 ## Conventions
 
